@@ -1,0 +1,187 @@
+DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triple Bogey Cleaning</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background-color: #f4f4f4;
+    }
+
+    header {
+        background: #1e7f3f;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+
+    nav {
+        background: #145a2c;
+        padding: 10px;
+        text-align: center;
+    }
+
+    nav a {
+        color: white;
+        margin: 0 15px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    section {
+        padding: 20px;
+        max-width: 900px;
+        margin: auto;
+        background: white;
+        margin-top: 15px;
+        border-radius: 8px;
+    }
+
+    h2 {
+        color: #1e7f3f;
+    }
+
+    .services ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .services li {
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .button {
+        display: inline-block;
+        padding: 12px 20px;
+        background: #1e7f3f;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        margin-top: 10px;
+    }
+
+    .reviews {
+        margin-top: 20px;
+    }
+
+    .review-box {
+        margin-top: 10px;
+    }
+
+    textarea {
+        width: 100%;
+        height: 80px;
+    }
+
+    select, button {
+        padding: 10px;
+        margin-top: 10px;
+    }
+
+    .review {
+        background: #eee;
+        padding: 10px;
+        border-radius: 5px;
+        margin-top: 10px;
+    }
+
+    footer {
+        text-align: center;
+        padding: 15px;
+        background: #145a2c;
+        color: white;
+        margin-top: 20px;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Triple Bogey Cleaning</h1>
+    <p>Reliable • Affordable • Local</p>
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+    <h2>About Us</h2>
+    <p>Triple Bogey Cleaning was founded by Pierce, Quade, and Jackson. We are dedicated to providing high-quality, reliable cleaning services to keep your home looking its best.</p>
+</section>
+
+<section id="services" class="services">
+    <h2>Our Services</h2>
+    <ul>
+        <li>Window Washing</li>
+        <li>Lawn Mowing</li>
+        <li>House Chores</li>
+        <li>Power Washing</li>
+    </ul>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>Need a service? Reach out now!</p>
+    <a class="button" href="sms:8085018730">Text Us Now (808-501-8730)</a>
+</section>
+
+<section id="reviews">
+    <h2>Customer Reviews</h2>
+
+    <div class="review-box">
+        <label>Rate us:</label><br>
+        <select id="rating">
+            <option value="5">★★★★★ (5)</option>
+            <option value="4">★★★★ (4)</option>
+            <option value="3">★★★ (3)</option>
+            <option value="2">★★ (2)</option>
+            <option value="1">★ (1)</option>
+        </select><br>
+
+        <label>Leave a comment:</label><br>
+        <textarea id="comment"></textarea><br>
+
+        <button onclick="addReview()">Submit Review</button>
+    </div>
+
+    <div class="reviews" id="reviewsList"></div>
+</section>
+
+<footer>
+    <p>© 2026 Triple Bogey Cleaning</p>
+</footer>
+
+<script>
+function addReview() {
+    const rating = document.getElementById("rating").value;
+    const comment = document.getElementById("comment").value;
+
+    if (comment.trim() === "") {
+        alert("Please enter a comment!");
+        return;
+    }
+
+    const reviewDiv = document.createElement("div");
+    reviewDiv.classList.add("review");
+
+    reviewDiv.innerHTML = "<strong>Rating:</strong> " + "★".repeat(rating) +
+                          "<br><strong>Comment:</strong> " + comment;
+
+    document.getElementById("reviewsList").appendChild(reviewDiv);
+
+    document.getElementById("comment").value = "";
+}
+</script>
+
+</body>
+</html>
